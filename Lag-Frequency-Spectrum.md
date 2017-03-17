@@ -1,3 +1,7 @@
+The lag-frequency spectrum shows the time lag between correlated variability between to light curves as a function of Fourier frequency (imagine Fourier transforming the light curves to decompose them into low and high frequency components for the slow and fast variability, then find the time lag between a given frequency component in each light curve). It is calculated from the argument of the cross spectrum.
+
+The lag-frequency spectrum is binned by frequency. The cross spectrum is averaged into frequency bins then the argument of the average cross spectrum in each bin is taken. The lag-frequency spectrum can be stacked over multiple observations or light curve segments by averaging together all of the cross spectrum points from all of the light curves that fall into each bin.
+
 ## Light Curve Preparation
 The lag-frequency spectrum between two energy bands is produced from a pair of light curves, one in each energy band, or pairs of light curves from multiple observation segments. The light curves should be created with the same time binning over simultaneous time periods, the background should be subtracted and all appropriate corrections should be applied (e.g. using epiclccorr for XMM-Newton).
 
