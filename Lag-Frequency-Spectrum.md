@@ -2,12 +2,12 @@ The lag-frequency spectrum shows the time lag between correlated variability bet
 
 The lag-frequency spectrum is binned by frequency. The cross spectrum is averaged into frequency bins then the argument of the average cross spectrum in each bin is taken. The lag-frequency spectrum can be stacked over multiple observations or light curve segments by averaging together all of the cross spectrum points from all of the light curves that fall into each bin.
 
-## Light Curve Preparation
 Before we get started, if you haven't done so already, fire up your Python (or iPython) shell and import pylag.
 
     $ python (or ipython)
     >>> import pylag
 
+## Light Curve Preparation
 The lag-frequency spectrum between two energy bands is produced from a pair of light curves, one in each energy band, or pairs of light curves from multiple observation segments. The light curves should be created with the same time binning over simultaneous time periods, the background should be subtracted and all appropriate corrections should be applied (e.g. using epiclccorr for XMM-Newton).
 
 ## Create Lag-Frequency Spectrum
