@@ -1,4 +1,3 @@
-# Classes
 * LightCurve
 * Binning
 * LogBinning
