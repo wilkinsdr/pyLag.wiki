@@ -23,4 +23,9 @@ This object will calculate the cross spectrum from which the phase and time lags
 ## Plot the Spectrum
 Plotting the spectrum can be handled automatically by the `Plot` class.
 
-    >>> p = Plot(lagfreq)
+    >>> p = pylag.Plot(lagfreq)
+
+## Save the Spectrum to Disk
+To save the lag-frequency spectrum into a text file (with columns: frequency, error, lag, error), the WriteData function is used. This will automatically write out the appropriate arrays from the spectrum object.
+
+    >>>> pylag.WriteData(lagfreq, 'lagfreq.txt')
