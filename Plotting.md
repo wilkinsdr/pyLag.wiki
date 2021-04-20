@@ -14,7 +14,7 @@ To add a legend, specify the label for each series:
 
     >>> pylag.Plot([lag_energy1, lag_energy2], series_labels=['Observation 1', 'Observation 2'])
 
-Note that the pyLag `Plot` class has a capital 'P' and is not the same as the matplotlib `plot` function.
+Note that the pyLag `Plot` class has a capital 'P' and is not the same as the matplotlib `plot` function. pyLag follows the convention that classes begin with a capital letter. When you call `Plot` as above, you in fact create an object of class `Plot` which stores its own data and has its own functions that perform various tasks on that data. Function names (like matplotlib's own version of `plot`) begin with lower case letters.
 
 `Plot` will read the X and Y data values, and, if applicable, their corresponding error bars. `Plot` knows how the data should be presented, whether each axis is conventionally linear or logarithmic, and what the axis labels should be.
 
