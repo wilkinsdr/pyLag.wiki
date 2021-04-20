@@ -1,5 +1,16 @@
 Light curves (i.e. time series, showing the measured count rate in successive time bins) are the fundamental unit of most pyLag analyses. The `LightCurve` class handles pretty much every task to do with manipulating light curves and time series.
 
+Each `LightCurve` object contains Numpy arrays containing the time, rate and error for each time bin.
+
+    >>> print(lc.time)
+    array([0.0, 10.0, 20.0])
+    >>> print(lc.rate)
+    array([2.0, 2.5, 1.9])
+    >>> print(lc.error)
+    array([0.45, 0.5, 0.44])
+
+Light curves assume the `time` axis is in seconds, and the `rate` in in counts per second (not counts per bin) - this is important when calculating Poisson error bars.
+
 ## Loading Light Curve Data
 pyLag can load light curve data from FITS files that are stored in the OGIP-standard format. First, you will need to extract the light curve from the observation data, using the mission's data reduction pipeline. Using the mission pipelines to extract the light curves means that all relevant corrections (e.g. dead time, background subtraction) can be applied. Then, once the light curve FITS file has been created, you can load it into a pyLag `LightCurve` object (by convention, I create light curve FITS files with the `.lc` extension).
 
@@ -11,11 +22,13 @@ This will work for most standard-format light curve files, created using `xselec
 
 You can also specify the HDU and column names manually:
 
-    >>> lc = pylag.LightCurve('mylightcurve.lc', time_col='TIME', rate_col='RATE', error_col='ERROR', hdu='RATE' 
+    >>> lc = pylag.LightCurve('mylightcurve.lc', time_col='TIME', rate_col='RATE', error_col='ERROR', hdu='RATE')
 
 Sometimes, you might wish to load a series of light curves into a Python `list`. The `get_lclist` function can automate this and will load all of the light curves in alphanumeric order based on their filenames.
 
     >>> lclist = pylag.get_lclist('*.lc')
+
+For some missions, like NuSTAR, each light curve begins at $time=0$. For other missions, like XMM-Newton, the time axis is in MET (mission elapsed time), so the first time bin in your light curve might be something like `6.5784e8`. We may wish to switch between the two. Loading a light curve with `lc = pylag.LightCurve('mylightcurve.lc', add_tstart=True)` will convert the light curve to MET. Once a `LightCurve` is loaded, calling `lc.zero_time()` will reset the time axis to zero.
 
 ## Energy-Dependent Light Curves
 Sometimes, we wish to perform _spectal-timing_ analyses on a set of light curves in different energy bands. Energy band light curves can be easily managed by the `EnergyLCList` class. `EnergyLCList` objects can manage a series of multiple obervations (multiple light curve segments) in different energy bands)
@@ -75,3 +88,53 @@ And we can combine operations, for example to calculate a hardness ratio:
     >>> double_lc = lc*2.
 
 (though note that the constant needs to appear _after_ the `LightCurve` - `lc*2.` will work, `2.*lc` will not!)
+
+## Extracting Segments
+You can extract a portion of a `LightCurve`, for example to extract just the segment between times 500 and 1500:
+
+    >>> segment = lc.time_segment(500, 1500)
+
+You can also divide a light curve into equal time segments. To split a light curve into four equal segments:
+
+    >>> segments = lc.split_segments_time(num_segments=4)
+
+Or to divide into 2000s segments:
+
+    >>> segments = lc.split_segments_time(segment_length=2000)
+
+The segments are returned in a list.
+
+If the gaps in a light curve are too long to be interpolated over, you can automatically split into segments whenever a gap is found:
+
+    >>> segments = lc.splig_on_gaps(min_segment=0)
+
+(set `min_segment` to only keep segments of a minimum useful length).
+
+It is also sometimes useful, if you have two light curves, to extract just the portions of each which are simultaneous to one another:
+
+    >>> lc1sim, lc2sim = extract_sim_lightcurves(lc1, lc2)
+
+## Rebinning
+The `rebin` method can rebin the time series into larger time bins. To rebin a 10s light curve into 100s time bins:
+
+    >>> rebin_lc = lc.rebin(tbin=100)
+
+If you have a specific set of time bins you wish to use, you can provide this:
+
+    >>> time_bins = np.arange(0., 10000., 100.)
+    >>> rebin_lc = lc.rebin(time=time_bins)
+
+## Background
+pyLag can handle background-subtracted and raw light curves using the same routines. Sometimes, however, when working with a corrected light curve which is already background-subtracted (such as those from the XMM-Newton `epiclccorr` tool), it is useful to add the background back on to the count rate (e.g. for using a C-statistic).
+
+To do this, you will need to tell `LightCurve` to read the background rate column when you load the data from the file:
+
+    >>> lc = LightCurve('mylightcurve.lc', with_bkg=true)
+
+Then, the backgroud count rate is stored in the array `lc.bkg_rate` and its error in `lc.bkg_error`. You can add the background to the source count rate
+
+    >>> lc_with_bkg_added = lc.add_bkg()
+
+Sometimes, instead of returning a new light curve with the background added, we may wish for the light curve to add the background to itself:
+
+    >>> lc.add_bkg(to_self=True)
