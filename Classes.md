@@ -26,6 +26,7 @@
 * ImpulseResponse - describes an impulse response function to simulate time lags
 * DeltaResponse, TopHatResponse, GaussianResponse - different shape response functions
 * ENTResponse - energy vs. time response function, derived from ray tracing simulations, for realistic reverberation simulations
+* FITSSpecModel - class to use XSPEC FITS model tables
 
 ## Correlation Functions
 * Correlation - calculate the correlation function between two light curves (or the autocorrelation function of a single light curve)
