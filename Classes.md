@@ -1,5 +1,6 @@
 ## Storing and manipulating data
 * LightCurve - stores and manipulates a light curve or time series. LightCurves are the core of all pyLag functionality. LigthCurves can be loaded from OGIP-standard FITS files.
+* EnergyLCList - manages light curves observed in different energy bands during multiple observation segments for use in energy-dependent spectral-timing calculations
 
 ## Binning Data
 * Binning - top-level class to rebin data. Different classes are derived from Binning to provide different bin spacings
@@ -7,6 +8,7 @@
 
 ## Periodograms and Power Spectra
 * Periodogram - calculate the periodogram of a light curve
+* StackedPeriodogram - calculate the periodogram stacked or averaged across multiple observations or light curve segments
 
 ## Cross Spectra
 * CrossSpectrum - calculate the complex cross spectrum between two light curves
@@ -17,3 +19,20 @@
 ## Time Lags and Reverberation
 * LagFrequencySpectrum - calculate the time lag as a function of Fourier frequency between two light curves
 * LagEnergySpectrum - calculate the average response time as a function of energy
+
+## Simlating Observations and Measurements
+* SimLightCurve - simulates a light curve with a specified PSD using the Timmer and Konnig method
+* PDFSimLightCurve - simulates a light curve with a specified PSD, emulating the probability density function of a real light curve, using the method of Emmanoulopoulos et al. 2013
+* ImpulseResponse - describes an impulse response function to simulate time lags
+* DeltaResponse, TopHatResponse, GaussianResponse - different shape response functions
+* ENTResponse - energy vs. time response function, derived from ray tracing simulations, for realistic reverberation simulations
+
+## Correlation Functions
+* Correlation - calculate the correlation function between two light curves (or the autocorrelation function of a single light curve)
+* StackedCorrelation - average the correlation function across multiple observations or light curve segments
+* DCF - calculate the discrete correlation function between a pair of light curves with uneven time sampling
+* StackedDCF - calculate the discrete correlation function averaged across multiple observations
+
+## Higher Order Data Products
+* Bispectrum
+* Cepstrum
