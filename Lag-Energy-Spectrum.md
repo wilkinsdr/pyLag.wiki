@@ -46,6 +46,15 @@ You can also get the `LagEnergySpectrum` class to load the light curve files for
 
     >>> lag_energy = pylag.LagEnergySpectrum(fmin, fmax, lcfiles='*.lc', interp_gaps=True)
 
+By default, the time lag for each energy band is calculated with respect to a reference band that is the sum of all input energy bands, except the current energy band (so as to avoid correlated noise). You can specify a different energy band, e.g. 0.3-1keV, by adding the option `refband=(0.3,1.0)` to the list of parameters.
+
+The cross spectrum between each light curve and the reference band is calculated automatically and averaged over the desired frequency range, so too is the coherence which is used to estimate the error on the lag measurements (following Nowak et al. 1999). You can access the results from arrays stored within the `LagEnergySpectrum` object:
+
+    lag_energy.en          # central energy of each band
+    lag_energy.en_error    # error bar of each energy band
+    lag_energy.lag         # lag measured in each energy band
+    lag_energy.error       # symmetric error bar for each lag measurement
+
 ## Plotting the Results
 The `LagEnergySpectrum` object is plottable using the pyLag `Plot` class (i.e. `Plot` knows how to automatically produce a plot from a `LagEnergySpectrum` object)
 
