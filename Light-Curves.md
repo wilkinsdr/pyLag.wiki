@@ -12,7 +12,7 @@ Each `LightCurve` object contains Numpy arrays containing the time, rate and err
 Light curves assume the `time` axis is in seconds, and the `rate` in in counts per second (not counts per bin) - this is important when calculating Poisson error bars.
 
 ## Loading Light Curve Data
-pyLag can load light curve data from FITS files that are stored in the OGIP-standard format. First, you will need to extract the light curve from the observation data, using the mission's data reduction pipeline. Using the mission pipelines to extract the light curves means that all relevant corrections (e.g. dead time, background subtraction) can be applied. Then, once the light curve FITS file has been created, you can load it into a pyLag `LightCurve` object (by convention, I create light curve FITS files with the `.lc` extension).
+pyLag can load light curve data from FITS files that are stored in the OGIP-standard format (that is the format that is produced by most X-ray telescope/mission data reduction pipelines). First, you will need to extract the light curve from the observation data, using the mission's data reduction pipeline. Using the mission pipelines to extract the light curves means that all relevant corrections (e.g. dead time, background subtraction) can be applied. Then, once the light curve FITS file has been created, you can load it into a pyLag `LightCurve` object (by convention, I create light curve FITS files with the `.lc` extension).
 
     >>> lc = pylag.LightCurve('mylightcurve.lc')
 
