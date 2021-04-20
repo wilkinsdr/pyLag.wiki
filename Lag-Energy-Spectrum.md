@@ -31,8 +31,8 @@ You can also get the LagEnergySpectrum class to load the light curve files for y
 ## Plotting the Results
 The LagEnergySpectrum object is plottable using the pyLag Plot class (i.e. Plot knows how to handle a LagEnergySpectrum object)
 
-   >>> pylag.Plot(lag_energy)
+    >>> pylag.Plot(lag_energy)
 
 You can also save the data points to a text file with the pyLag write_data function:
 
-   >>> pylag.write_data(lag_energy, 'lag_energy.txt')
+    >>> pylag.write_data(lag_energy, 'lag_energy.txt')
