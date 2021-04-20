@@ -28,7 +28,7 @@ Sometimes, you might wish to load a series of light curves into a Python `list`.
 
     >>> lclist = pylag.get_lclist('*.lc')
 
-For some missions, like NuSTAR, each light curve begins at $time=0$. For other missions, like XMM-Newton, the time axis is in MET (mission elapsed time), so the first time bin in your light curve might be something like `6.5784e8`. We may wish to switch between the two. Loading a light curve with `lc = pylag.LightCurve('mylightcurve.lc', add_tstart=True)` will convert the light curve to MET. Once a `LightCurve` is loaded, calling `lc.zero_time()` will reset the time axis to zero.
+For some missions, like NuSTAR, each light curve begins at `time=0`. For other missions, like XMM-Newton, the time axis is in MET (mission elapsed time), so the first time bin in your light curve might be something like `6.5784e8`. We may wish to switch between the two. Loading a light curve with `lc = pylag.LightCurve('mylightcurve.lc', add_tstart=True)` will convert the light curve to MET. Once a `LightCurve` is loaded, calling `lc.zero_time()` will reset the time axis to zero.
 
 ## Energy-Dependent Light Curves
 Sometimes, we wish to perform _spectal-timing_ analyses on a set of light curves in different energy bands. Energy band light curves can be easily managed by the `EnergyLCList` class. `EnergyLCList` objects can manage a series of multiple obervations (multiple light curve segments) in different energy bands)
