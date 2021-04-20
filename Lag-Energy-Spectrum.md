@@ -6,7 +6,7 @@ Before we get started, if you haven't done so already, fire up your Python (or i
     >>> import pylag
 
 ## Light Curve Preparation
-In order to compute the lag-energy spectrum over a set of energy bands, it is necessary to have the light curves
+In order to compute the lag-energy spectrum over a set of energy bands, it is necessary to have the light curves observed in each energy band. These should be extracted using the data reduction tools for whichever mission you are analysing data from.
 
 The energy band light curves are managed by the EnergyLCList class. An EnergyLCList object automatically scans a directory for OGIP-standard FITS light curve files with a standardised naming convention. You can use any naming convention you like, so long as the filename contains the string 'enXXX-YYY' where XXX and YYY are the lower and upper bounds of the energy band in eV. For example, a light curve in the 4-7keV band might have the name '012345_tbin10_en4000-7000.lc'. The directory should contain at least one light curve file per energy band and supports multiple light curves in each energy band, if we are to average the lag-energy spectrum over multiple observations or segments. Use the first part of the filename to identify the different segments. To load all light curves with filename ending in .lc, type:
 
