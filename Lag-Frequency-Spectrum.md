@@ -31,6 +31,6 @@ Plotting the spectrum can be handled automatically by the `Plot` class.
     >>> p = pylag.Plot(lagfreq)
 
 ## Save the Spectrum to Disk
-To save the lag-frequency spectrum into a text file (with columns: frequency, error, lag, error), the write_data function is used. This will automatically write out the appropriate arrays from the spectrum object.
+To save the lag-frequency spectrum into a text file (with columns: frequency, error, lag, error), the `write_data` function is used. This will automatically write out the appropriate arrays from the spectrum object.
 
     >>>> pylag.write_data(lagfreq, 'lagfreq.txt')
