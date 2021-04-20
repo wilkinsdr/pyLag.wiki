@@ -60,6 +60,8 @@ Each `EnergyLCList` object contains arrays `en`, `enmin`, `enmax` and `en_error`
     >>> print(mylclist.en) # to see the midpoint of each energy bin
     array([2.0, 4.0, 6.0])
 
+Many of the operations described below can be applied to `EnergyLCList` objects as well as to `LightCurve` objects, to automatically perform the same operation on the whole set of light curves.
+
 ## Interpolating Over Gaps
 Sometimes, there are gaps in the light curve (i.e. some time bins have zero counts or are set to `NaN`, or some time bins are missing), due to instrument dead time, background flaring, etc. If these gaps are _short_, _infrequent_ and _not at regular intervals_, you may wish to interpolate over them to create continuous time series. This will allow you to use these broken light curves for Fourier analyses including calculating the periodogram, cross spectrum and time lags.
 
@@ -138,3 +140,18 @@ Then, the backgroud count rate is stored in the array `lc.bkg_rate` and its erro
 Sometimes, instead of returning a new light curve with the background added, we may wish for the light curve to add the background to itself:
 
     >>> lc.add_bkg(to_self=True)
+
+## Fourier Transforms
+Many timing and spectral-timing analyses are based on the Fourier transform of a light curve. The `ft` function will return the FFT of a light curve, as well as the corresponding frequency bins.
+
+    >>> frequencies, ft = lc.ft()
+
+The first frequency bin is zero, and the last will be the Nyquist frequency. If you also require the negative frequencies (i.e. if you intend to invert the Fourier transform later):
+
+    >>> frequencies, ft = lc.ft(all_freq=True)
+
+Frequencies follow the standard FFT ordering, from zero to the Nyquist frequency, followed by negative frequencies from -1* the Nyquist frequency back to zero.
+
+Given an array of frequencies and complex Fourier transform values (including both positive and negative frequencies), you can create a new `LightCurve` from the inverse Fourier Transform using the `ifft_lightcurve` function. This function will automatically scale the time binning based on the frequency bins.
+
+    >>> new_lc = ifft_lightcurve(frequencies, ft)
