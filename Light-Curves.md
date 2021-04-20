@@ -85,7 +85,7 @@ And we can combine operations, for example to calculate a hardness ratio:
     >>> hard, soft = pylag.LightCurve('hard.lc'), pylag.LightCurve('soft.lc')
     >>> hr = (hard - soft) / (hard + soft)
 
-`LightCurve`s can also be multiplied by constants, for example to double the count rate:
+A `LightCurve` can also be multiplied by a constant, for example to double the count rate:
 
     >>> double_lc = lc*2.
 
