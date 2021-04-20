@@ -1,4 +1,4 @@
-pyLag is an object-oriented and (hopefully) easy to use X-ray timing analysis package implemented in Python by [Dan Wilkins](http://web.stanford.edu/~wilkinsd).
+pyLag is an object-oriented and (hopefully) easy to use X-ray timing analysis package implemented in Python by [Dan Wilkins](http://danwilkins.net).
 
 Functionality is provided for common timing analyses conducted on X-ray observations of accreting black holes, in particular the calculation of periodograms, power spectra and covariance spectra and the measurement of the reverberation of X-rays from the accretion disc. Reverberation is detected through time lags between correlated variability between two time series, either as a function of Fourier frequency (lag-frequency spectra) or X-ray energy (lag-energy spectra).
 
