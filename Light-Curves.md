@@ -152,6 +152,8 @@ The first frequency bin is zero, and the last will be the Nyquist frequency. If 
 
 Frequencies follow the standard FFT ordering, from zero to the Nyquist frequency, followed by negative frequencies from -1* the Nyquist frequency back to zero.
 
+If your light curve has any `NaN` values (e.g. the XMM-Newton `epiclccorr` tool will place a `NaN` value in time bins for which there is a gap in the good time interval, or GTI filter), the Fourier transform (and any cross spectrum, lag or other calculations) will come back as `NaN`s. If this is the case, you will either need to interpolate over the gaps (see above), load the `LightCurve` with the `zero_nan=True` option to swap all of the `NaN`s for zeros, split your observation into segments, or otherwise deal with the gaps.
+
 Given an array of frequencies and complex Fourier transform values (including both positive and negative frequencies), you can create a new `LightCurve` from the inverse Fourier Transform using the `ifft_lightcurve` function. This function will automatically scale the time binning based on the frequency bins.
 
     >>> new_lc = ifft_lightcurve(frequencies, ft)
