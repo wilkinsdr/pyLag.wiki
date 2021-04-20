@@ -1,5 +1,10 @@
 The lag-energy spectrum shows the average response time of different energy bands to correlated variations on a specific range of time scales (defined by the Fourier frequency range over which the lag-energy spectrum is calculated).
 
+Before we get started, if you haven't done so already, fire up your Python (or iPython) shell and import pylag.
+
+    $ python (or ipython)
+    >>> import pylag
+
 ## Light Curve Preparation
 In order to compute the lag-energy spectrum over a set of energy bands, it is necessary to have the light curves
 
