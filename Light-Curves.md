@@ -70,7 +70,7 @@ Sometimes, there are gaps in the light curve (i.e. some time bins have zero coun
 You can also set `interp_gaps=True` when calling `get_lclist` or when creating an `EnergyLCList` object to perform the interpolation on all of the light curves.
 
 ## Light Curve Arithmetic
-`LightCurve` objects support simple arithmetic operations. We can add or subtract the count rate in each bin:
+`LightCurve` objects support simple arithmetic operations. We can add or subtract the count rate in each bin, for example to add the emission detected by two instruments, or to subtract the background from an observation:
 
     >>> lc1, lc2 = pylag.LightCurve('obs1.lc'), pylag.LightCurve('obs2.lc')
     >>> sum_lc = lc1 + lc2
