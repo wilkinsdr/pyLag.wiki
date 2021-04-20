@@ -11,7 +11,7 @@ Each `LightCurve` object contains Numpy arrays containing the time, rate and err
 
 Light curves assume the `time` axis is in seconds, and the `rate` in in counts per second (not counts per bin) - this is important when calculating Poisson error bars.
 
-If you have arrays of time, rate and error values, you can construct a light curve object:
+If you have arrays of time, rate and error values, you can construct a light curve object (but see below about loading the data from files).
 
     >>> lc = LightCurve(t=my_time, r=my_rate, e=my_error)
 
