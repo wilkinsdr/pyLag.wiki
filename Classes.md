@@ -33,6 +33,9 @@
 * DCF - calculate the discrete correlation function between a pair of light curves with uneven time sampling
 * StackedDCF - calculate the discrete correlation function averaged across multiple observations
 
+## Fractional Variability
+* FvarSpectrum - calculate the fractional variability spectrum, as a function of energy, from a set of light curves
+
 ## Higher Order Data Products
 * Bispectrum
 * Cepstrum
