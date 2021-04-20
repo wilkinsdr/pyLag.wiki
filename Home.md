@@ -6,6 +6,6 @@ X-ray timing and reverberation analysis as well as the algorithms are outlined i
 
 _This documentation is presently a work in progress!_
 
-This wiki is intended as an introduction to the functionality of pyLag and contains a few tutorials demonstrating how to use its main features. Full documentation for each class or function can be found in its docstring. If you are using iPython, you can type 'Class?' or 'Class.function?' (i.e. putting a ? on the end of either a class name or a function name) to see the corresponding docstring.
+This wiki is intended as an introduction to the functionality of pyLag and contains a few tutorials demonstrating how to use its main features. Full documentation for each class or function can be found in its docstring. If you are using iPython, you can type `Class?` or `'Class.function?` (i.e. putting a `?` on the end of either a class name or a function name) to see the corresponding docstring.
 
 See the Classes page for a top-down overview of the functionality provided by pyLag.
