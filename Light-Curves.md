@@ -16,7 +16,7 @@ pyLag can load light curve data from FITS files that are stored in the OGIP-stan
 
     >>> lc = pylag.LightCurve('mylightcurve.lc')
 
-This will work for most standard-format light curve files, created using `xselect`, or `epiclccorr` for XMM-Newton, or `nuproducts` for NuSTAR, and assumes the name of the table extension (or HDU) is `RATE` and the appropriate columns in the FITS table are named `TIME`, `RATE` and `ERROR`. If you are working with Chandra data, use
+This will work for most standard-format light curve files, created using `xselect`, or `epiclccorr` for XMM-Newton, or `nuproducts` for NuSTAR, and assumes the name of the table extension (or HDU) is `RATE` and the appropriate columns in the FITS table are named `TIME`, `RATE` and `ERROR`. Chandra light curves extracted using `CIAO` use a different convention. If you are working with Chandra data, use
 
     >>> lc = pylag.LightCurve('chandra_lightcurve.lc', inst='chandra')
 
