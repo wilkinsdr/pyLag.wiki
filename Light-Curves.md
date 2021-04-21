@@ -55,10 +55,6 @@ The `EnergyLCList` object will automatically load all of the light curves (in `L
     >>> mylclist.lclist[energy][segment]
     # to access the light curve for the energy band and segment identified by array indices
 
-The `EnergyLCList` class can pass arguments to `LightCurve` for use when loading the data, for example, to interpolate over (short) gaps, use:
-
-    >>> mylclist = pylag.EnergyLCList(lcfiles='*.lc', interp_gaps=True)
-
 Each `EnergyLCList` object contains arrays `en`, `enmin`, `enmax` and `en_error` which contain the central energy, the lower bound, the upper bound and error bar (en - enmin) for each energy band.
 
     >>> print(mylclist.en) # to see the midpoint of each energy bin
@@ -67,11 +63,13 @@ Each `EnergyLCList` object contains arrays `en`, `enmin`, `enmax` and `en_error`
 Many of the operations described below can be applied to `EnergyLCList` objects as well as to `LightCurve` objects, to automatically perform the same operation on the whole set of light curves.
 
 ## Interpolating Over Gaps
-Sometimes, there are gaps in the light curve (i.e. some time bins have zero counts or are set to `NaN`, or some time bins are missing), due to instrument dead time, background flaring, etc. If these gaps are _short_, _infrequent_ and _not at regular intervals_, you may wish to interpolate over them to create continuous time series. This will allow you to use these broken light curves for Fourier analyses including calculating the periodogram, cross spectrum and time lags.
+Sometimes, there are gaps in the light curve (i.e. some time bins have zero counts or are set to `NaN`, or some time bins are missing), due to instrument dead time, background flaring, etc. If these gaps are _short_, _infrequent_ and _not at regular intervals_, you may wish to interpolate over them to create continuous time series. This will allow you to use these broken light curves for Fourier analyses (which assume the time series to be regularly sampled, with no gaps) including calculating the periodogram, cross spectrum and time lags.
 
     >>> lc = pylag.LightCurve('mylightcurve.lc', interp_gaps=True)
 
 You can also set `interp_gaps=True` when calling `get_lclist` or when creating an `EnergyLCList` object to perform the interpolation on all of the light curves.
+
+When working with light curves containing gaps, care should be taken not to bias the results of any investigation. Experimenting with the data to obtain a detailed understanding of the effects of the gaps and interpolation is recommended. If the gaps are long and/or frequent, you may wish to divide the light curve into segments around the gaps or explore alternative analysis methods better suited to irregularly sampled time series.
 
 ## Light Curve Arithmetic
 `LightCurve` objects support simple arithmetic operations. We can add or subtract the count rate in each bin, for example to add the emission detected by two instruments, or to subtract the background from an observation:
