@@ -27,7 +27,7 @@ Then, in the Python shell, import pylag:
 
     >>> import pylag
 
-Alternatively, if you don't want to have to type `pylag.` in front of everything, so you can, for example, just type `LightCurve` instead of `pylag.LightCurve` you can import everything from `pylag` into your global namespace (there's a whole lecture about why it's not necessarily a good idea to import packages into the global namespace, but if pyLag is all you're running in this Python session, it should be fine).
+Alternatively, if you don't want to have to type `pylag.` in front of everything (so you can, for example, just type `LightCurve` instead of `pylag.LightCurve`), you can import everything from `pylag` into your global namespace (there's a whole lecture about why it's not necessarily a good idea to import packages into the global namespace, but if pyLag is all you're running in this Python session, it should be fine).
 
     >>> from pylag import *
 
