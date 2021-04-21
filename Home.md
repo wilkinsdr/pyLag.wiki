@@ -15,7 +15,7 @@ To use pyLag, you will need to install it into your Python environment. See the 
 
 Before getting started with pyLag, some basic knowledge of the Python programming language as well as Numpy are useful, though I hope that the tutorials on the pages of this wiki mean it is possible to at least get started without detailed knowledge of Python.
 
-pyLag is intended to be run in the Python environment. I recommend using the `ipython` shell rather than the regular `python` shell. If you are using the plotting features of pyLag, I recommend running ipython with pylab (type `ipython --pylab`). This will mean plot windows will appear automatically and will be easier to manage. You can also use pyLag via Jupyter notebooks, which provide a nice interface to annotate your methods and results.
+pyLag is intended to be run in the Python environment. I recommend using the `ipython` shell rather than the regular `python` shell. If you are using the plotting features of pyLag, I recommend running ipython with pylab (type `ipython --pylab`). This will mean plot windows will appear automatically and will be easier to manage. You can also use pyLag via Jupyter notebooks, which provide a nice interface to annotate your methods and results, or automate tasks by running pyLag from Python scripts.
 
 To get started, start `python` or `ipython` from your terminal or shell:
     
