@@ -31,7 +31,7 @@ Alternatively, if you don't want to have to type `pylag.` in front of everything
 
     >>> from pylag import *
 
-In these tutorials, `>>>` denotes a command typed at a `python` or `ipython` prompt.
+In these tutorials, `>>>` denotes a command typed at a `python` or `ipython` prompt. `#` denotes a comment and `$` denotes a command typed at a UNIX prompt.
 
 ## A note on object-orientation in pyLag
 pyLag is _object-oriented_, which means that instead of calling a function to read a light curve or calculate a lag spectrum, you will create _objects_. An _object_ belongs to a _class_ defining what type of object it is. For example, to work with a light curve, you will create an object of class `LightCurve` which contains the relevant data (i.e. the time bins and the count rates) as well as functions or routines that manipulate that data. Then, to calculate a lag vs. energy spectrum, you will create a `LagEnergySpectrum` object that obtains the raw data from some `LightCurves`, knows how to do the calculation, then stores its results (all internal to itself as an object 'knows' how to manage its own data). Finally, you can pass your `LagEnergySpectrum` object to `Plot` which knows how to turn it into a plot, either on screen or saved to a file.
