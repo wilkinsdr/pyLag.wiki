@@ -1,4 +1,4 @@
-The pyLag `Plot` class can automatically create plots of the results it produces. Data objects produced by pyLag are 'plottable' - that is to say they store their data in a format the Plot class can understand.
+The pyLag `Plot` class can automatically create plots of the results it produces. Data objects produced by pyLag are 'plottable' - that is to say they store their data in a format the Plot class can understand. Plottable objects also specify how their data should be plotted, what the axis labels should be and whether each axis should be linear or logarithmic (though you can customise all of these settings, as described below).
 
 The `Plot` class is a wrapper around `matplotlib`. You will need to have this installed in your Python environment for plotting functions to work. Plots will appear on the default `matplotlib` output device, but can also be created virtually if there's no graphical output, then saved to a file (see below).
 
