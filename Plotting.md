@@ -62,3 +62,45 @@ pyLag keeps track of all plots it creates in the `pylag.all_plots` list. You can
 
     >>> pylag.close_all_plots()
 
+## Creating a Plottable Object
+The `DataSeries` class is can be used to turn arrays of X and Y values (and their errors) into a plottable object. You can also specify the axis labels and whether each axis should be linear or logarithmic.
+
+If either the X or the Y data have errors, they are passed into a `DataSeries` object as tuples, containing first an array of the data points, then an array of the (symmetric) errors, i.e. `xdata=(x_points, x_errors)`, otherwise just the array of data points is passed, i.e. `xdata=x_points`
+
+For example:
+
+    >>> my_series = pylag.DataSeries(xdata=(x_points, x_errors), ydata=(y_points, y_errors), xlabel='Energy / keV', xscale='log', ylabel='Time Lag / s', yscale='linear'
+    >>> pylag.Plot(my_series)
+
+## Creating Plottable Classes
+To be plottable, a class should contain two functions that provide the data and the axis settings to `Plot`, called `_getplotdata` and `_getplotaxes`, respectively.
+
+`_getplotdata()` returns the X and the Y data. If either the X or the Y data have errors, they are returned as tuples, containing first an array of the data points, then an array of the (symmetric) errors:
+
+    def _getplotdata(self):
+        return (self.xdata, self.xerror), (self.ydata, self.yerror)
+
+If either the X or the Y data have no errors, then just the array containing the data is returned. For example, if the X values have no errors:
+
+    def _getplotdata(self):
+        return self.xdata, (self.ydata, self.yerror)
+
+Then, so `Plot` knows how the axes should be set up, the `_getplotaxes` function should return four strings, specifying (1) the label for the X axis, (2) whether the X axis is `log` or `linear`, (3) the label for the Y axis, (4) whether the y axis is `log` or `linear`:
+
+    def _getplotaxes(self):
+        return 'Energy / keV', 'log', 'Time Lag / s', 'linear'
+
+A plottable class might look like:
+
+    class MyPlottableClass(object):
+        def __init__(self):
+            self.xdata = ...
+            self.xerror = ...
+            self.ydata = ...
+            self.yerror = ...
+        
+        def _getplotdata(self):
+            return (self.xdata, self.xerror), (self.ydata, self.yerror)
+        
+        def _getplotaxes(self):
+            return 'Energy / keV', 'log', 'Time Lag / s', 'linear'
