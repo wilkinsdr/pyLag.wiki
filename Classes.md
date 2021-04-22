@@ -25,6 +25,8 @@
 * `ErrorRegionPlot` - create a plot in which the confidence interval (defined by the error bars) is shaded
 * `QuiverPlot` - create a quiver plot with arrows pointing from one point to th enext
 * `ImagePlot` - create a shaded image from a 2D (x,y,z) data set (i.e. shading corresponds to z value at each x,y point)
+* `DataSeries` - a generic class to create plottable objects from arrays of X and Y data points
+* `AverageDataSeries` - average the Y values (at each X) across multiple data sets
 
 ## Simlating Observations and Measurements
 * `SimLightCurve` - simulates a light curve with a specified PSD using the Timmer and Konnig method
