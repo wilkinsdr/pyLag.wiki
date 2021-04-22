@@ -24,7 +24,7 @@
 * `SimLightCurve` - simulates a light curve with a specified PSD using the Timmer and Konnig method
 * `PDFSimLightCurve` - simulates a light curve with a specified PSD, emulating the probability density function of a real light curve, using the method of Emmanoulopoulos et al. 2013
 * `ImpulseResponse` - describes an impulse response function to simulate time lags
-* `DeltaResponse`, TopHatResponse, GaussianResponse - different shape response functions
+* `DeltaResponse`, `TopHatResponse`, `GaussianResponse` - different shape response functions
 * `ENTResponse` - energy vs. time response function, derived from ray tracing simulations, for realistic reverberation simulations
 * `FITSSpecModel` - class to use XSPEC FITS model tables
 
