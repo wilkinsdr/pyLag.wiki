@@ -12,7 +12,7 @@
 
 ## Cross Spectra
 * `CrossSpectrum` - calculate the complex cross spectrum between two light curves
-* `Coherence` - calculate the coherence between two light curves
+* `Coherence` - calculate the coherence between two light curves (used in the calculation of time lag errors)
 * `Covariance` - calculate the covariance between two light curves
 * `CovarianceSpectrum` - calculate the spectrum of covariance between successive energy bands and a common reference band
 
