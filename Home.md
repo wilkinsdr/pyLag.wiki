@@ -4,6 +4,8 @@ Functionality is provided for common timing analyses conducted on X-ray observat
 
 X-ray timing and reverberation analysis as well as the algorithms are outlined in the review article [Uttley et al. 2014](http://adsabs.harvard.edu/cgi-bin/nph-data_query?bibcode=2014A%26ARv..22...72U&db_key=AST&link_type=EJOURNAL) (A&ARv 22, 72, also on [arXiv](http://arxiv.org/abs/1405.6575))
 
+The fundamental unit of pyLag analyses are light curves (i.e. time series of the count rate, in successive bins, in different energy bands) and the first step will often be to extract those light curves from X-ray telescope observations using the data reduction tools provided for each mission. Light curves can be loaded from the OGIP-standard format FITS files that are produced by most missions.
+
 _This documentation is presently a work in progress!_
 
 This wiki is intended as an introduction to the functionality of pyLag and contains a few tutorials demonstrating how to use its main features. Full documentation for each class or function can be found in its docstring. If you are using iPython, you can type `Class?` or `Class.function?` (i.e. putting a `?` on the end of either a class name or a function name) to see the corresponding docstring.
