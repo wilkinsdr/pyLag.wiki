@@ -20,6 +20,12 @@
 * `LagFrequencySpectrum` - calculate the time lag as a function of Fourier frequency between two light curves
 * `LagEnergySpectrum` - calculate the average response time as a function of energy
 
+## Plotting
+* `Plot` - create a plot from a pyLag object
+* `ErrorRegionPlot` - create a plot in which the confidence interval (defined by the error bars) is shaded
+* `QuiverPlot` - create a quiver plot with arrows pointing from one point to th enext
+* `ImagePlot` - create a shaded image from a 2D (x,y,z) data set (i.e. shading corresponds to z value at each x,y point)
+
 ## Simlating Observations and Measurements
 * `SimLightCurve` - simulates a light curve with a specified PSD using the Timmer and Konnig method
 * `PDFSimLightCurve` - simulates a light curve with a specified PSD, emulating the probability density function of a real light curve, using the method of Emmanoulopoulos et al. 2013
