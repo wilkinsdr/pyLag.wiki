@@ -1,4 +1,4 @@
-## Storing and manipulating data
+## Light Curves and Time Series
 * `LightCurve` - stores and manipulates a light curve or time series. LightCurves are the core of all pyLag functionality. LigthCurves can be loaded from OGIP-standard FITS files.
 * `EnergyLCList` - manages light curves observed in different energy bands during multiple observation segments for use in energy-dependent spectral-timing calculations
 
