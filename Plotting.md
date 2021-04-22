@@ -69,7 +69,7 @@ If either the X or the Y data have errors, they are passed into a `DataSeries` o
 
 For example:
 
-    >>> my_series = pylag.DataSeries(xdata=(x_points, x_errors), ydata=(y_points, y_errors), xlabel='Energy / keV', xscale='log', ylabel='Time Lag / s', yscale='linear'
+    >>> my_series = pylag.DataSeries(xdata=(x_points, x_errors), ydata=(y_points, y_errors), xlabel='Energy / keV', xscale='log', ylabel='Time Lag / s', yscale='linear')
     >>> pylag.Plot(my_series)
 
 ## Creating Plottable Classes
