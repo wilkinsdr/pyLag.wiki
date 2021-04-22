@@ -73,7 +73,7 @@ For example:
     >>> pylag.Plot(my_series)
 
 ## Creating Plottable Classes
-To be plottable, a class should contain two functions that provide the data and the axis settings to `Plot`, called `_getplotdata` and `_getplotaxes`, respectively.
+(For advanced users) To be plottable, a class should contain two functions that provide the data and the axis settings to `Plot`, called `_getplotdata` and `_getplotaxes`, respectively.
 
 `_getplotdata()` returns the X and the Y data. If either the X or the Y data have errors, they are returned as tuples, containing first an array of the data points, then an array of the (symmetric) errors:
 
