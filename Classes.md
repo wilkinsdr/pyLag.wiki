@@ -37,6 +37,11 @@
 ## Fractional Variability
 * `FvarSpectrum` - calculate the fractional variability spectrum, as a function of energy, from a set of light curves
 
+## Gaussian Processes
+* `GPLightCurve` - implements Gaussian process regression to interpolate/predict over gaps in time series
+* `GPLagFrequencySpectrum` - estimate the lag-frequency spectrum from light curves with gaps using Gaussian process regression
+* `GPLagEnergySpectrum` - estimate the lag-energy spectrum from light curves with gaps using Gaussian process regression
+
 ## Higher Order Data Products
 * `Bispectrum`
 * `Cepstrum`
