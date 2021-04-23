@@ -116,7 +116,7 @@ If the gaps in a light curve are too long to be interpolated over, you can autom
 
 It is also sometimes useful, if you have two light curves, to extract just the portions of each which are simultaneous to one another:
 
-    >>> lc1sim, lc2sim = extract_sim_lightcurves(lc1, lc2)
+    >>> lc1sim, lc2sim = pylag.extract_sim_lightcurves(lc1, lc2)
 
 ## Rebinning
 The `rebin` method can rebin the time series into larger time bins. To rebin a 10s light curve into 100s time bins:
@@ -158,4 +158,4 @@ If your light curve has any `NaN` values (e.g. the XMM-Newton `epiclccorr` tool 
 
 Given an array of frequencies and complex Fourier transform values (including both positive and negative frequencies), you can create a new `LightCurve` from the inverse Fourier Transform using the `ifft_lightcurve` function. This function will automatically scale the time binning based on the frequency bins.
 
-    >>> new_lc = ifft_lightcurve(frequencies, ft)
+    >>> new_lc = pylag.ifft_lightcurve(frequencies, ft)
