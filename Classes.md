@@ -29,7 +29,7 @@
 * `AverageDataSeries` - average the Y values (at each X) across multiple data sets
 
 ## Simlating Observations and Measurements
-* `SimLightCurve` - simulates a light curve with a specified PSD using the Timmer and Konnig method
+* `SimLightCurve` - simulates a light curve with a specified PSD using the Timmer and Koenig method
 * `PDFSimLightCurve` - simulates a light curve with a specified PSD, emulating the probability density function of a real light curve, using the method of Emmanoulopoulos et al. 2013
 * `ImpulseResponse` - describes an impulse response function to simulate time lags
 * `DeltaResponse`, `TopHatResponse`, `GaussianResponse` - different shape response functions
