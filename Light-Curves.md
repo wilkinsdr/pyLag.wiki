@@ -87,6 +87,8 @@ And we can combine operations, for example to calculate a hardness ratio:
     >>> hard, soft = pylag.LightCurve('hard.lc'), pylag.LightCurve('soft.lc')
     >>> hr = (hard - soft) / (hard + soft)
 
+Arithmetic operations between light curves require that they have the same time binning. If your light curves overlap, but are not simultaneous, see the section below about extracting time segments.
+
 A `LightCurve` can also be multiplied by a constant, for example to double the count rate:
 
     >>> double_lc = lc*2.
