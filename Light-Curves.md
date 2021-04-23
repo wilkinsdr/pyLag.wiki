@@ -13,7 +13,7 @@ Light curves assume the `time` axis is in seconds, and the `rate` in in counts p
 
 If you have arrays of time, rate and error values, you can construct a light curve object (but see below about loading the data from files).
 
-    >>> lc = LightCurve(t=my_time, r=my_rate, e=my_error)
+    >>> lc = pylag.LightCurve(t=my_time, r=my_rate, e=my_error)
 
 ## Loading Light Curve Data
 pyLag can load light curve data from FITS files that are stored in the OGIP-standard format (that is the format that is produced by most X-ray telescope/mission data reduction pipelines). First, you will need to extract the light curve from the observation data, using the mission's data reduction pipeline. Using the mission pipelines to extract the light curves means that all relevant corrections (e.g. dead time, background subtraction) can be applied. Then, once the light curve FITS file has been created, you can load it into a pyLag `LightCurve` object (by convention, I create light curve FITS files with the `.lc` extension).
