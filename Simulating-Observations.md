@@ -60,7 +60,7 @@ Finally, we can simulate the measurement of the lag-frequency spectrum between t
     >>> lagfreq = pylag.LagFrequencySpectrum(freq_bins, lc_lag, lc)
     >>> pylag.Plot(lagfreq)
 
-Instead of simulating actual light curves, it is also possible to predict the average time lag and the lag-frequency spectrum directly from the Fourier transform of the lag-frequency spectrum using `resp.avg_arrival()` and `resp.lagfreq(freq_bins)`.
+Instead of simulating actual light curves, it is also possible to predict the average time lag and the lag-frequency spectrum directly from the Fourier transform of the response function using `resp.avg_arrival()` and `resp.lagfreq(freq_bins)`.
 
 ## Reverberation Simulations from Ray Tracing Calculations
 pyLag also provides the functionality to simulate reverberation measurements using realistic, energy-dependent response functions, calculated from general relativistic ray tracing simulations (see Wilkins et al. 2016). The 2D time- and energy-dependent response functions can be loaded from FITS files that are created by ray tracing simulations. These are handled by the `ENTResponse` class. If you are interested in using this functionality in pyLag, please get in touch and I can help you get started.
