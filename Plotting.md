@@ -65,11 +65,11 @@ pyLag keeps track of all plots it creates in the `pylag.all_plots` list. You can
 ## Creating a Plottable Object
 The `DataSeries` class is can be used to turn arrays of X and Y values (and their errors) into a plottable object. You can also specify the axis labels and whether each axis should be linear or logarithmic.
 
-If either the X or the Y data have errors, they are passed into a `DataSeries` object as tuples, containing first an array of the data points, then an array of the (symmetric) errors, i.e. `xdata=(x_points, x_errors)`, otherwise just the array of data points is passed, i.e. `xdata=x_points`
+If either the X or the Y data have errors, they are passed into a `DataSeries` object as tuples, containing first an array of the data points, then an array of the (symmetric) errors, i.e. `x=(x_points, x_errors)`, otherwise just the array of data points is passed, i.e. `x=x_points`
 
 For example:
 
-    >>> my_series = pylag.DataSeries(xdata=(x_points, x_errors), ydata=(y_points, y_errors), xlabel='Energy / keV', xscale='log', ylabel='Time Lag / s', yscale='linear')
+    >>> my_series = pylag.DataSeries(x=(x_points, x_errors), y=(y_points, y_errors), xlabel='Energy / keV', xscale='log', ylabel='Time Lag / s', yscale='linear')
     >>> pylag.Plot(my_series)
 
 ## Creating Plottable Classes
