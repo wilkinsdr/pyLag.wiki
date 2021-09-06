@@ -112,7 +112,7 @@ The segments are returned in a list.
 
 If the gaps in a light curve are too long to be interpolated over, you can automatically split into segments whenever a gap is found:
 
-    >>> segments = lc.splig_on_gaps(min_segment=0)
+    >>> segments = lc.split_on_gaps(min_segment=0)
 
 (set `min_segment` to only keep segments of a minimum useful length).
 
