@@ -19,7 +19,7 @@ One example for naming the light curve files (4 energy bands from 2 observations
 
 To load all light curves with filename ending in `.lc`, type:
 
-    >>> mylclist = pylag.EnergyLCList(lcfiles='*.lc')
+    >>> mylclist = pylag.EnergyLCList('*.lc')
 
 The `EnergyLCList` object will automatically load all of the light curves (in `LightCurve` objects) into a list (if there is just one segment per band) or a list of lists. The first list index identifies the energy band. The second list index identifies the segment.
 
