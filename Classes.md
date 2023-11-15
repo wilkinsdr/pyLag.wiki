@@ -2,6 +2,9 @@
 * `LightCurve` - stores and manipulates a light curve or time series. LightCurves are the core of all pyLag functionality. LigthCurves can be loaded from OGIP-standard FITS files.
 * `EnergyLCList` - manages light curves observed in different energy bands during multiple observation segments for use in energy-dependent spectral-timing calculations
 
+## Event Data
+* `EventList` - handle an event list from an X-ray telescope
+
 ## Binning Data
 * `Binning` - top-level class to rebin data. Different classes are derived from Binning to provide different bin spacings
 * `LogBinning` - put data into logarithmically-spaced bins
@@ -23,7 +26,7 @@
 ## Plotting
 * `Plot` - create a plot from a pyLag object
 * `ErrorRegionPlot` - create a plot in which the confidence interval (defined by the error bars) is shaded
-* `QuiverPlot` - create a quiver plot with arrows pointing from one point to th enext
+* `QuiverPlot` - create a quiver plot with arrows pointing from one point to the next
 * `ImagePlot` - create a shaded image from a 2D (x,y,z) data set (i.e. shading corresponds to z value at each x,y point)
 * `DataSeries` - a generic class to create plottable objects from arrays of X and Y data points
 * `AverageDataSeries` - average the Y values (at each X) across multiple data sets
@@ -35,6 +38,8 @@
 * `DeltaResponse`, `TopHatResponse`, `GaussianResponse` - different shape response functions
 * `ENTResponse` - energy vs. time response function, derived from ray tracing simulations, for realistic reverberation simulations
 * `FITSSpecModel` - class to use XSPEC FITS model tables
+* `Absorber` - apply an XSPEC absorption model (i.e. TBabs) to a response function or spectral timing simulation
+* `Arf` - apply an instrument effective area (ARF) function to a spectral timing simulation
 
 ## Correlation Functions
 * `Correlation` - calculate the correlation function between two light curves (or the autocorrelation function of a single light curve)
@@ -49,6 +54,16 @@
 * `GPLightCurve` - implements Gaussian process regression to interpolate/predict over gaps in time series
 * `GPLagFrequencySpectrum` - estimate the lag-frequency spectrum from light curves with gaps using Gaussian process regression
 * `GPLagEnergySpectrum` - estimate the lag-energy spectrum from light curves with gaps using Gaussian process regression
+
+## Maximum Likelihood Timing Analysis
+* `MLFit` - base class for fitting covariance matrix models to time series - rarely used on its own
+* `MLPSD` - fit the power spectrum to unevenly sampled light curves
+* `MLCrossSpectrum` - fit the cross and lag spectrum to pairs of unevenly sampled light curves
+* `StackedMLPSD` - simultaneously fit the power spectrum to a set of light curves
+* `StackedMLCrossSpectrum` - simultaneously fit the cross and lag spectrum to a set of light curve pairs
+
+## Model fitting
+* `Fit` - fit a model to a data set via chi-squared minimisation or MCMC
 
 ## Higher Order Data Products
 * `Bispectrum`
